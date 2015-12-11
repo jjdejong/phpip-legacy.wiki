@@ -8,7 +8,7 @@ This method will only work on **Ubuntu** systems with an Internet connection - t
 
 Download the `install-phpip` script from the sources, and run it. For instance, in your Ubuntu console, type:
 ```
-wget https://phpip.googlecode.com/git/install/install-phpip-trusty.sh
+wget https://raw.githubusercontent.com/jjdejong/phpip/master/install/install-phpip-trusty.sh
 sudo sh install-phpip-trusty.sh
 ```
 
