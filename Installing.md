@@ -108,7 +108,7 @@ sudo apt-get install git-core
 Then:
 ```
 cd /var/www
-sudo git clone https://code.google.com/p/phpip/
+sudo git clone https://github.com/jjdejong/phpip.git
 ```
 
 # 2. Configuring #
@@ -229,7 +229,7 @@ cd /var/www
 sudo cp phpip/application/configs/application.ini .
 ```
 
-Pull the changes from Google Code:
+Pull the changes from Github Code:
 ```
 cd phpip
 sudo git pull
