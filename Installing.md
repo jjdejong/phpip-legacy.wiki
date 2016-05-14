@@ -120,8 +120,6 @@ The tool is now accessible by pointing your browser to:
 
 You should see a login screen. You won't get past that, because no tables or users have been installed yet in MySQL.
 
-If you see something looking like obscure program instructions, you need to edit your `php.ini` file and set the `short_open_tag` option to "On".
-
 ## 2.2 Virtual host in Apache for Zend ##
 
 This is maybe the most complex configuration section.
