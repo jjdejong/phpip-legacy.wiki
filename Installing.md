@@ -22,9 +22,7 @@ After running the script, you will be able to connect to http://phpip.local with
 
 **NB: Feedback from Linux Mint 17 user:**
 
-The install script failed to create a correct setup on Linux Mint 17 because the document root for enabled sites has been moved for security reasons in recent versions of Ubuntu from the previous default of /var/www/ to /var/www/html/. If you unzip the download from master as indicated above, or clone into /var/www and then execute the install script, the file phpip.conf file located under /etc/apache2/conf/enabled-sites/ will incorrectly point to the wrong folder.
-
-Another failure in the install script occurred when attempting to execute the SQL commands from the skeleton sql file to create the database and populate the tables. This was due to a known issue with mysql wherein tables that are defined with a foreign key constraint prevent subsequent inserts. This error can be worked around by adding the following instruction on a separate line above the first CREATE statement:
+A failure in the install script occurred when attempting to execute the SQL commands from the skeleton sql file to create the database and populate the tables. This was due to a known issue with mysql wherein tables that are defined with a foreign key constraint prevent subsequent inserts. This error can be worked around by adding the following instruction on a separate line above the first CREATE statement:
 
 `SET foreign_key_checks = 0`
 
