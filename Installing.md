@@ -20,7 +20,7 @@ The script creates two MySQL accounts with the password "changeme":
 
 After running the script, you will be able to connect to http://phpip.local within your Ubuntu machine. Connect as phpipuser/changeme.
 
-**NB: Feedback from Linux Mint 17 user:  **
+**NB: Feedback from Linux Mint 17 user:**
 
 The install script failed to create a correct setup on Linux Mint 17 because the document root for enabled sites has been moved for security reasons in recent versions of Ubuntu from the previous default of /var/www/ to /var/www/html/. If you unzip the download from master as indicated above, or clone into /var/www and then execute the install script, the file phpip.conf file located under /etc/apache2/conf/enabled-sites/ will incorrectly point to the wrong folder.
 
