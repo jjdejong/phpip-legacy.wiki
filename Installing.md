@@ -20,18 +20,6 @@ The script creates two MySQL accounts with the password "changeme":
 
 After running the script, you will be able to connect to http://phpip.local within your Ubuntu machine. Connect as phpipuser/changeme.
 
-**NB: Feedback from Linux Mint 17 user:**
-
-A failure in the install script occurred when attempting to execute the SQL commands from the skeleton sql file to create the database and populate the tables. This was due to a known issue with mysql wherein tables that are defined with a foreign key constraint prevent subsequent inserts. This error can be worked around by adding the following instruction on a separate line above the first CREATE statement:
-
-`SET foreign_key_checks = 0`
-
-and then re-setting the foreign key constraint checks at the end of the sql script:
-
-`SET foreign_key_checks = 1`
-
-Even with these additions, the SQL script still fails because it expects a default mysql root user to have a general access from any host, which is no longer the case for default installations of recent versions of mysql server, as this represents a security risk. In order to overcome this, one can either create such a user (probably not advised) or else find the occurrences of the string 'root'@'%' and replace them with the default mysql root account, as can be found elsewhere in the SQL script, i.e. 'root'@'localhost'.
-
 In order to connect from other machines, see the end of section 2.2 (setting up your DNS or `hosts` file).
 
 # II. Manual method #
