@@ -114,6 +114,10 @@ Then:
 cd /var/www
 sudo git clone https://github.com/jjdejong/phpip.git
 ```
+phpIP's initial configuration goes in the application.ini file. Use the application.ini.example file for starting (adapt it according to your needs and later database settings):
+```
+cp phpip/application/configs/application.ini.example phpip/application/configs/application.ini
+```
 
 # 2. Configuring #
 
@@ -169,7 +173,7 @@ On Macs and Linux workstations, it is located in <font color='blue'>/etc/hosts</
 
 Now point your browser to http://phpip.local.
 
-You should see the login screen again. You still won't get past that.
+You should see the login screen again. You still won't get past that, because you have no database yet.
 
 ## 2.3. MySQL ##
 
