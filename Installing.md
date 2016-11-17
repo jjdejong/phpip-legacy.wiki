@@ -114,7 +114,7 @@ Then:
 cd /var/www
 sudo git clone https://github.com/jjdejong/phpip.git
 ```
-phpIP's initial configuration goes in the application.ini file. Use the application.ini.example file for starting (adapt it according to your needs and later database settings):
+phpIP's initial configuration goes in the `application.ini` file. Use the provided `application.ini.example` file for starting (adapt it according to your needs and later database settings):
 ```
 cp phpip/application/configs/application.ini.example phpip/application/configs/application.ini
 ```
@@ -229,26 +229,11 @@ mysql -u root -p -e "DROP USER 'phpip'@'%'; DROP USER 'phpipuser'@'%';"
 # 3. Updating #
 
 ## 3.1 The phpIP User Interface ##
-Updates will be frequent.
-
-Save your `application.ini` file outside the `/var/www/phpip` tree:
+Updates will be frequent. Go into your `phpip` folder and pull the changes from Github:
 ```
-cd /var/www
-sudo cp phpip/application/configs/application.ini .
-```
-
-Pull the changes from Github Code:
-```
-cd phpip
+cd /var/www/phpip
 sudo git pull
 ```
-
-Restore your `application.ini` file
-```
-sudo mv ../application.ini application/configs
-```
-
-Say "Yes" if prompted to overwrite the existing file.
 
 ## 3.2 The database structure ##
 Updates will not be frequent.
