@@ -37,7 +37,7 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 
-## 1.1. Apache, PHP and MySQL ##
+## 1.1. Apache, PHP and MySQL #
 
 Install these as follows:
   * In a console, type:
@@ -61,19 +61,14 @@ sudo a2enmod rewrite
 sudo nano /etc/mime.types
 ```
 
-And delete the "#" signs from the following lines:
+And remove the "#" sign from this line:
 
 ```
-#application/x-httpd-php                        phtml pht php
-#application/x-httpd-php-source                 phps
-#application/x-httpd-php3                       php3
-#application/x-httpd-php3-preprocessed          php3p
-#application/x-httpd-php4                       php4
-#application/x-httpd-php5                       php5
+#application/x-httpd-php         phtml pht php
 ```
 
 
-## 1.2. Zend Framework ##
+## 1.2. Zend Framework #
 
   * In the console, type:
 ```
@@ -94,7 +89,7 @@ sudo service apache2 reload
 
 This will install the Zend Framework version packaged for your current Ubuntu distribution. If you want the latest, you may download it from http://framework.zend.com (I haven't seen the need for this, yet).
 
-## 1.3. phpIP ##
+## 1.3. phpIP #
 
 The code goes in folder <font color='blue'>/var/www/phpip</font>.
 
@@ -121,14 +116,14 @@ cp phpip/application/configs/application.ini.example phpip/application/configs/a
 
 # 2. Configuring #
 
-## 2.1 Quick start and check ##
+## 2.1 Quick start and check #
 
 The tool is now accessible by pointing your browser to:
 `http://<your server>/phpip/public`
 
 You should see a login screen. You won't get past that, because no tables or users have been installed yet in MySQL.
 
-## 2.2 Virtual host in Apache for Zend ##
+## 2.2 Virtual host in Apache for Zend #
 
 This is maybe the most complex configuration section.
 
@@ -175,7 +170,7 @@ Now point your browser to http://phpip.local.
 
 You should see the login screen again. You still won't get past that, because you have no database yet.
 
-## 2.3. MySQL ##
+## 2.3. MySQL #
 
 Make sure the InnoDB engine is ON in /etc/mysql/my.cnf, and that it's not turned OFF by a configuration file in /etc/mysql/conf.d/, like zentyal.conf.
 
@@ -228,14 +223,14 @@ mysql -u root -p -e "DROP USER 'phpip'@'%'; DROP USER 'phpipuser'@'%';"
 
 # 3. Updating #
 
-## 3.1 The phpIP User Interface ##
+## 3.1 The phpIP User Interface #
 Updates will be frequent. Go into your `phpip` folder and pull the changes from Github:
 ```
 cd /var/www/phpip
 sudo git pull
 ```
 
-## 3.2 The database structure ##
+## 3.2 The database structure #
 Updates will not be frequent.
 
 **NEVER** import a `phpip_skel.sql` file into your production database, like in the database creation step (2.3). This would erase your data.
