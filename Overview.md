@@ -8,7 +8,7 @@ The user interface (UI) was designed to be intuitive. If something seems tedious
 ## Home Page ##
 Upon logging in, you are directed to the home page. This page is also reached via the "Home" tab on the top right navigation bar.
 
-![http://phpip.googlecode.com/git/install/screenshots/Home-page.png](http://phpip.googlecode.com/git/install/screenshots/Home-page.png)
+![home-page](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Home-page.png)
 
 This home page shows your (the connected user's) personal portfolio status and open tasks.
 
@@ -44,7 +44,7 @@ This page is reached via the "Matter" tab on the top right navigation bar. The M
 
 Just clicking on "Matter" displays all matter categories, sorted initially by case reference.
 
-![http://phpip.googlecode.com/git/install/screenshots/Matter-list.png](http://phpip.googlecode.com/git/install/screenshots/Matter-list.png)
+![matter-list](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Matter-list.png)
 
   * **Case reference and UID**
 Related matters, for instance patents of a same family, should share strictly the same case reference. This is how related matters are grouped in phpIP. If you are used to suffixing case references with a country code and other elements, read on.
@@ -74,6 +74,6 @@ Clicking on a specific matter in the list opens a view of the matter's details i
 
 ## Matter Detail ##
 
-![http://phpip.googlecode.com/git/install/screenshots/Matter-view.png](http://phpip.googlecode.com/git/install/screenshots/Matter-view.png)
+![matter-view](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Matter-view.png)
 
 More to come...
