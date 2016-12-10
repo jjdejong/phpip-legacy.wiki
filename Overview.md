@@ -1,5 +1,3 @@
-# Overview #
-
 (Work in progress)
 
 The user interface (UI) was designed to be intuitive. If something seems tedious, you are probably not doing it "naturally". Functions become available when you expect them and are just a click away. Many elements of the UI are clickable and give access to more detail and further functionality.
