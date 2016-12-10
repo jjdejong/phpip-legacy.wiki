@@ -5,7 +5,7 @@
 The user interface (UI) was designed to be intuitive. If something seems tedious, you are probably not doing it "naturally". Functions become available when you expect them and are just a click away. Many elements of the UI are clickable and give access to more detail and further functionality.
 
 
-## Home Page ##
+## Home Page #
 Upon logging in, you are directed to the home page. This page is also reached via the "Home" tab on the top right navigation bar.
 
 ![home-page](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Home-page.png)
