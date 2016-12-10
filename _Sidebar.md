@@ -1,4 +1,4 @@
-[Overview](https://github.com/jjdejong/phpip/wiki/Overview)
+**Overview**
 
 [Home Page](https://github.com/jjdejong/phpip/wiki/Overview#home-page)
 
