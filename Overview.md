@@ -39,7 +39,7 @@ The bottom left box lists all the users who have open tasks (including reassigne
 
 Clicking on a user name switches to that user's personal home page, so that anyone can view anyone's tasks. (This system is meant to be transparent so that anyone can check that deadlines are met.)
 
-## Matter List ##
+## Matter List #
 This page is reached via the "Matter" tab on the top right navigation bar. The Matter tab offers several items, currently PAT (Patents), TM (Trademarks), LTG (Litigation), OTH (Others). Each item encompasses related IP categories, i.e. PAT also contains provisional applications, utility models, etc., TM also contains designs, LTG also contains oppositions - this is configurable in the [matter\_category table](Tables#matter_category).
 
 Just clicking on "Matter" displays all matter categories, sorted initially by case reference.
@@ -72,7 +72,7 @@ The "Status" column displays the last "status event" of the matter. Events you w
 
 Clicking on a specific matter in the list opens a view of the matter's details in a new window.
 
-## Matter Detail ##
+## Matter Detail #
 
 ![matter-view](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Matter-view.png)
 
