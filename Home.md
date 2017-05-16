@@ -1,3 +1,5 @@
+**_Development of this version has stopped, because Zend Framework 1 has become obsolete. A [new version](https://github.com/jjdejong/phpip-v2) is being developed based on Laravel._**
+
 # Introduction #
 
 phpIP is a web tool developed by [Omnipat](http://www.omnipat.fr/?lang=en) for managing an IP rights portfolio, especially patents. It is intended to satisfy most needs of an IP law firm. The tool was designed to be flexible and simple to use. It is based on an Apache-MySQL-PHP framework.
