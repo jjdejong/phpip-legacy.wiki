@@ -18,9 +18,9 @@ The central table of the system. For the purposes of this description, in many p
 
   * _idx_: a counter for differentiating multiple patents in a family having the same type and the same country. Seldom used. Null by default (i.e. we don't want it displayed if it is not needed). Makes the combination caseref+country+origin+type+idx a unique identifier, call it UID.
 
-  * _parent\_ID_: key to a parent patent (mainly for divisionals, continuations, and EP or WO national phases). A priority patent shall not be set as a parent – it is instead identified by the “Priority Claim” event in the later filed patent.
+  * _parent\_id_: key to a parent patent (mainly for divisionals, continuations, and EP or WO national phases). A priority patent shall not be set as a parent – it is instead identified by the “Priority Claim” event in the later filed patent.
 
-  * _container\_ID_: identifies a “container”, an earlier filed patent that contains common information that will be shared with the current patent. The choice will be given to the user, upon creation of a new patent in the UI, if it should duplicate all information from the parent or priority patent (for later modification, such as changing the inventor list), or if the parent or priority patent should be used as a container for the common information. If the parent already has this field set, the child simply copies the _container\_ID_ value over. The priority patent normally doesn't have this field set. All classifiers are shared with the container. No events or tasks are shared with the container. Identified actor roles will be shared. The shared actor/role information is flagged by **matter\_actor\_lnk.shared**, this flag being set if the **actor\_role.shareable** flag is set. So, when the _container\_ID_ field is not null, it is used instead of the ID field for linking to the flagged actors in **matter\_actor\_lnk**. The unflagged actors are still linked to by the ID field.
+  * _container\_id_: identifies a “container”, an earlier filed patent that contains common information that will be shared with the current patent. The choice will be given to the user, upon creation of a new patent in the UI, if it should duplicate all information from the parent or priority patent (for later modification, such as changing the inventor list), or if the parent or priority patent should be used as a container for the common information. If the parent already has this field set, the child simply copies the _container\_id_ value over. The priority patent normally doesn't have this field set. All classifiers are shared with the container. No events or tasks are shared with the container. Identified actor roles will be shared. The shared actor/role information is flagged by **matter\_actor\_lnk.shared**, this flag being set if the **actor\_role.shareable** flag is set. So, when the _container\_id_ field is not null, it is used instead of the ID field for linking to the flagged actors in **matter\_actor\_lnk**. The unflagged actors are still linked to by the ID field.
 
   * _responsible_: database user name of the person responsible for the matter, who is also listed in the **actor table** (**actor.login**) and the **User** table.
 
@@ -55,21 +55,21 @@ The field names are self-explanatory, except maybe:
 
   * _login_: the database user name for this actor.
 
-  * _parent\_ID_: identifies a “parent” company, to help track related companies.
+  * _parent\_id_: identifies a “parent” company, to help track related companies.
 
-  * _company\_ID_: for persons, identifies the company the person works in. This field is copied into **matter\_actor\_lnk.company** when the person is linked to a matter.
+  * _company\_id_: for persons, identifies the company the person works in. This field is copied into **matter\_actor\_lnk.company** when the person is linked to a matter.
 
-  * _site\_ID_: identifies the site (in fact a company) the actor works in. For large companies having several places of business.
+  * _site\_id_: identifies the site (in fact a company) the actor works in. For large companies having several places of business.
 
-  * _pay\_category_: an enum value indicating how the payment of fees on this actor's behalf (a client) should be handled.
+  * _warn_: a flag that will cause the actor to be highlighted in the UI.
 
 
 ## matter\_actor\_lnk ##
 Links actors to matters and provides additional information specific to each link.
 
-  * _matter\_ID_: identifies matter.
+  * _matter\_id_: identifies matter.
 
-  * _actor\_ID_: identifies actor.
+  * _actor\_id_: identifies actor.
 
   * _display\_order_: indicates in what order the actor should be displayed in a list of actors having the same role.
 
@@ -79,7 +79,7 @@ Links actors to matters and provides additional information specific to each lin
 
   * _actor\_ref_: the file reference of the actor (when the actor is a client or an agent).
 
-  * _company\_ID_: a copy of **actor.company\_ID**. Kept for tracking the company at the time the link  was created. Useful if the actor changes companies.
+  * _company\_id_: a copy of **actor.company\_id**. Kept for tracking the company at the time the link  was created. Useful if the actor changes companies.
 
   * _rate_: the participation rate of the actor (for inventors and applicants/owners), when several actors are listed with the same role.
 
@@ -109,27 +109,27 @@ This table lists all the events and their details for each matter.
 
   * _code_: code identifying the event name. Links to table **event\_name** containing the full name of the event and other details.
 
-  * _matter\_ID_: identifies the matter to which the event is assigned.
+  * _matter\_id_: identifies the matter to which the event is assigned.
 
   * _event\_date_: ditto.
 
-  * _alt\_matter\_ID_: links to **matter.ID** to identify another patent to which the event is related, especially a “priority” patent.
+  * _alt\_matter\_id_: links to **matter.id** to identify another patent to which the event is related, especially a “priority” patent.
 
   * _detail_: contains additional information specifying the event. For instance the numbers assigned upon filing, publication and grant.
 
   * _notes_: ditto. Displayed in a bubble when hovering the mouse cursor over it in the UI.
 
-**The “Priority Claim” event (code PRI) requires special treatment**. The _alt\_matter\_ID_ will identify the patent from which priority is claimed, if that patent is also present in the matter table (hopefully). In that case the **event\_date** is copied from the “Filed” event of the priority patent. If that “Filed” event is absent, thus a null date returned for the **event\_date**, today's date is used instead - a trigger will update it automatically when the "Filed" event is created in the priority patent. Note that this date inserted in the "Priority Claim" event is just a place holder. The UI will display the actual date of the "Filed" event of the priority patent, and base all calculations on that date.
+**The “Priority Claim” event (code PRI) requires special treatment**. The _alt\_matter\_id_ will identify the patent from which priority is claimed, if that patent is also present in the matter table (hopefully). In that case the **event\_date** is copied from the “Filed” event of the priority patent. If that “Filed” event is absent, thus a null date returned for the **event\_date**, today's date is used instead - a trigger will update it automatically when the "Filed" event is created in the priority patent. Note that this date inserted in the "Priority Claim" event is just a place holder. The UI will display the actual date of the "Filed" event of the priority patent, and base all calculations on that date.
 
-If the priority patent is not available, the _alt\_matter\_ID_ field will be null and the “Priority Claim” event treated like any other event. In this case you will enter an event date and detail (patent application number) as for any other event.
+If the priority patent is not available, the _alt\_matter\_id_ field will be null and the “Priority Claim” event treated like any other event. In this case you will enter an event date and detail (patent application number) as for any other event.
 
 Same thing for the "Parent Filed" event (code PFIL), which refers to the filing date of a parent patent (for divisionals and continuations).
 
 
 ## task ##
-A task is always linked to its trigger event. A manually created task will thus be created from an existing event in a matter. The related matter is found through the event the task is linked to (**event.matter\_ID**).
+A task is always linked to its trigger event. A manually created task will thus be created from an existing event in a matter. The related matter is found through the event the task is linked to (**event.matter\_id**).
 
-  * _trigger\_ID_: identifies the event that triggered the task.
+  * _trigger\_id_: identifies the event that triggered the task.
 
   * _code_: code identifying the task name. Like for events, it links to table **event\_name** containing the full name of the events or tasks and other details.
 
@@ -183,7 +183,7 @@ Contains the full names of events and tasks, and other information.
 ## classifier ##
 Contains all other information that one would like to see in a matter, like titles, descriptions, abstracts, links, etc.
 
-  * _matter\_ID_: identifies the matter.
+  * _matter\_id_: identifies the matter.
 
   * _type\_code_: identifies the classifier type name. Links to table **classifier\_type** containing the full name of the classifier type and other details.
 
@@ -191,11 +191,11 @@ Contains all other information that one would like to see in a matter, like titl
 
   * _url_: contains a URL. If not null, the UI displays _value_ as a link to this URL.
 
-  * _value\_ID_: link to the **classifier\_value** table. If null, the above value field is displayed in the UI. If not null, the identified value taken from the **classifier\_value** table is displayed.
+  * _value\_id_: link to the **classifier\_value** table. If null, the above value field is displayed in the UI. If not null, the identified value taken from the **classifier\_value** table is displayed.
 
   * _display\_order_: order of display for several classifiers of same type.
 
-  * _lnk\_matter\_ID_: links to a related matter. The _value_ or _value\_ID_ may be used to specify how the matter is related. The UI displays the linked matter's UID.
+  * _lnk\_matter\_id_: links to a related matter. The _value_ or _value\_id_ may be used to specify how the matter is related. The UI displays the linked matter's UID.
 
 ## classifier\_type ##
 Contains the classifier types usable in the **classifier** table.
@@ -226,7 +226,7 @@ Each record in this table is a rule for automatically creating tasks from trigge
 
 Tasks created for new events through these rules have their **task.rule\_used** field set to the ID of the rule that was used.
 
-If a trigger event (identified by **task.trigger\_ID**) is updated in the event table, the related open tasks (i.e. having a non null _rule\_used_ field and their done flag unset) have their _due\_date_ recalculated using that same rule.
+If a trigger event (identified by **task.trigger\_id**) is updated in the event table, the related open tasks (i.e. having a non null _rule\_used_ field and their done flag unset) have their _due\_date_ recalculated using that same rule.
 
 If a trigger event is deleted, the related tasks are deleted too.
 
@@ -288,3 +288,11 @@ Defines actors that are automatically inserted in newly created matters.
   * _for\_client_: not implemented.
 
   * _shared_: flag indicating whether the actor should be shared when the new matter is a container.
+
+# Views
+
+There are a few view provided with the phpip schema. Some were created for our own needs, but some are "system" views that are used by triggers and the PHP code, so you should not delete them or change them without knowing what you're doing. These system views are:
+
+## task\_list
+
+## event\_lnk\_list
