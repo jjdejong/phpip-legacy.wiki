@@ -291,7 +291,7 @@ Defines actors that are automatically inserted in newly created matters.
 
 # Views
 
-There are a few view provided with the phpip schema. Some were created for our own needs, but some are "system" views that are used by triggers and the PHP code, so you should not delete them or change them without knowing what you're doing. These system views are:
+There are a few views provided with the phpip schema. Some were created for our own needs, but some are "system" views that are used by triggers and the PHP code, so you should not delete them or change them without knowing what you're doing. These system views are:
 
 ## task\_list
 
