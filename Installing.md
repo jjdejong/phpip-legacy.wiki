@@ -6,15 +6,10 @@ _NOTE that the user interface has only been developed and tested with FireFox in
 
 This method will only work on **Ubuntu** systems with an Internet connection - the commands and configuration files are specific to Ubuntu. **You should not** use this method if you've already installed phpIP, because it will wipe your existing database and it will interfere with your settings.
 
-Download the `install-phpip-<version>` script from the sources, and run it. This script assumes you haven't installed a LAMP system - it will install Apache, MySQL and PHP. For Ubuntu Trusty, type the following in your Linux console:
-```
-wget https://raw.githubusercontent.com/jjdejong/phpip/master/install/install-phpip-trusty.sh
-sudo sh install-phpip-trusty.sh
-```
-For Ubuntu Xenial:
+Download the `install-phpip-<version>` script from the sources, and run it. This script assumes you haven't installed a LAMP system - it will install Apache, MySQL and PHP. For Ubuntu Xenial, type the following in your Linux console:
 ```
 wget https://raw.githubusercontent.com/jjdejong/phpip/master/install/install-phpip-xenial.sh
-sudo sh install-phpip-trusty.sh
+sudo sh install-phpip-xenial.sh
 ```
 You will be prompted a first time to provide a root password for MySQL. This password will be required again towards the end of the script for creating the database.
 
