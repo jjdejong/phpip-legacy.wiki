@@ -64,9 +64,9 @@ And remove the "#" sign from this line:
 ```
 sudo apt-get install zend-framework-bin
 ```
-  * Uncomment the line in /etc/php5/apache2/conf.d/zend-framework.ini or /etc/php5/mods-available/zend-framework.ini. Use for instance the nano editor:
+  * Uncomment the line in /etc/php/7.0/mods-available/zend-framework.ini. Use for instance the nano editor:
 ```
-sudo nano /etc/php5/mods-available/zend-framework.ini
+sudo nano /etc/php/7.0/mods-available/zend-framework.ini
 ```
   * Enable Zend in php:
 ```
