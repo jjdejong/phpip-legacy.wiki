@@ -36,12 +36,7 @@ sudo apt-get upgrade
 
 Install these as follows:
   * In a console, type:
-```
-sudo tasksel
-```
-  * Select "LAMP", then "OK". This will download and install the required packages. You will be prompted to create a new password for the MySQL administrator (root) - you will need that password later
 
-> As an alternative to running `tasksel`, which is not installed by default on all Ubuntu editions, run:
 ```
 sudo apt-get install lamp-server^
 ```
