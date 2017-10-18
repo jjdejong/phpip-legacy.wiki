@@ -242,7 +242,7 @@ If multiple events corresponding to _trigger\_event_ exist in a patent (which is
 
   * _clear\_task_: flag. When set, any open task identified by the _task_ field is cleared in the matter (i.e. its _done_ flag is set and its _done\_date_ is set to the _event\_date_ of the trigger event).
 
-  * _delete\_task_: flag. When set, any task identified by the the _task_ field is deleted in the matter.
+  * _delete\_task_: flag. When set, any task identified by the the _task_ field is deleted in the matter, but only if the matter depends on a container.
 
   * _for\_category_: code of the matter category to which the task is specific. If empty, the task applies to all categories.
 
