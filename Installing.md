@@ -81,7 +81,7 @@ This will install the Zend Framework version packaged for your current Ubuntu di
 
 ## 1.3. phpIP #
 
-The code goes in folder <font color='blue'>/var/www/phpip</font>.
+The code goes in folder <font color='blue'>/var/www/html/phpip</font>.
 
 Install it via Git. You may need to install Git first:
 ```
@@ -89,7 +89,7 @@ sudo apt-get install git-core
 ```
 Then:
 ```
-cd /var/www
+cd /var/www/html
 sudo git clone https://github.com/jjdejong/phpip.git
 ```
 phpIP's initial configuration goes in the `application.ini` file. Use the provided `application.ini.example` file for starting (adapt it according to your needs and later database settings):
@@ -118,12 +118,12 @@ sudo nano /etc/apache2/sites-enabled/phpip.conf
 ```
 <VirtualHost *:80>
     ServerName phpip.local
-    DocumentRoot /var/www/phpip/public
+    DocumentRoot /var/www/html/phpip/public
     SetEnv APPLICATION_ENV "live"
     ErrorLog /var/log/phpip-apache2/error.log
     CustomLog /var/log/apache2/phpip-access.log combined
 </VirtualHost>
-<Directory /var/www/phpip/public>
+<Directory /var/www/html/phpip/public>
     Options Indexes MultiViews FollowSymLinks
     DirectoryIndex index.php
     AllowOverride All
@@ -155,9 +155,9 @@ You should see the login screen again. You still won't get past that, because yo
 
 Make sure the InnoDB engine is ON in MySQL's configuration files (in /etc/mysql).
 
-You need to import the phpIP tables into MySQL. You should find a script named <font color='blue'>phpip_sample.sql</font> for that in <font color='blue'>/var/www/phpip/install</font>. In the console type:
+You need to import the phpIP tables into MySQL. You should find a script named <font color='blue'>phpip_sample.sql</font> for that in <font color='blue'>/var/www/html/phpip/install</font>. In the console type:
 ```
-cd /var/www/phpip/install
+cd /var/www/html/phpip/install
 mysql -u root -p < phpip_sample.sql
 ```
 
@@ -206,7 +206,7 @@ mysql -u root -p -e "DROP USER 'phpip'@'%'; DROP USER 'phpipuser'@'%';"
 ## 3.1 The phpIP User Interface #
 Updates will be frequent. Go into your `phpip` folder and pull the changes from Github:
 ```
-cd /var/www/phpip
+cd /var/www/html/phpip
 sudo git pull
 ```
 
