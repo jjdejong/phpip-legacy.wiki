@@ -61,10 +61,10 @@ Selecting the "Show Containers" option displays only the container matters (iden
 
 Preferably, although this is not compulsory, ensure that the container is the matter having the earliest filing date, i.e. the "first filed" matter. You will thus be able to identify your "first filed" matters by simply displaying the containers. (Note however that, in rare circumstances, a family may have multiple containers, for instance if you need to change the inventor list in a CIP patent application, and that the new inventor list is shared with a later filed continuation of the CIP application.)
 
-  * **Actor View/Status View**
-By default, the display is in "Actor View" mode. This mode displays essentially "actor" information, i.e. the client, the agent, and the first inventor. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
+  * **Bibliography/Status**
+By default, the display is in "Bibliography" mode (previously "Actor view"). This mode displays essentially parties, i.e. the client, the agent, and the first inventor, and title or description. Note that, although only the first inventor is displayed, the search term entered in the filter box operates on all inventors in the patents.
 
-The "Status View" mode displays main event details, such as filing, publication, grant dates and numbers. The publication numbers, when available, link to the application information in Espacenet.
+The "Status" mode displays main event details, such as filing, publication, grant dates and numbers. The publication numbers, when available, link to the application information in Espacenet.
 
 The "Status" column displays the last "status event" of the matter. Events you wish to show as "status events" are configured by setting the **status\_event** flag in the [event\_name table](Tables#event_name).
 
