@@ -74,4 +74,14 @@ Clicking on a specific matter in the list opens a view of the matter's details i
 
 ![matter-view](https://github.com/jjdejong/phpip/blob/master/install/screenshots/Matter-view.png)
 
+### Actors
+
+This frame gathers all the actors involved in the matter, grouped by roles. You can add as many actors under as many roles as you need. The actor information is summary - mainly their names (or shorter "display names" when they are set in the [actor table](Tables#actor)), and another piece of information you can configure for the role (reference, company, ownership ratio, date). Clicking on the name of an actor opens a modal box with the actor's personal information from the actor table (full name, address, person type, company relationships...). You can directly update the information in that box if necessary.
+
+Clicking on a role opens another modal box showing more information relating the actors to the matter, in particular the actor's reference, the actor's company, the ownership ratio, the date (for instance of entry into force of the ownership), and the sharing mode (i.e. if the actor pertains only to the current matter or if the actor is inherited by children matters). Note that the company is copied from the actor table upon adding the actor to the matter - changing the company later in the actor table will not affect this value, which allows tracing the actor's company at the date he was added to the matter. These elements can be changed in place, even the actor identity. If there are multiple actors under a role, this box also allows you to reorder them by drag-and-drop.
+
+Clicking on the wrench icon next to the role name allows you to configure _globally_ (in the [actor\_role table](Tables#actor_role)) what information is pertinent for the role. For instance, you may select to display the reference for clients and agents but not for inventors and applicants. You may set which roles are shared and which are not (you may wish the client and inventors to be shared among patents of a family, but not the agents and owners).
+
+A "+" sign next to a role name allows you to add an actor to the matter under that role. To add an actor with a new role, use the "Add Actor" button in the actor frame header.
+
 More to come...
