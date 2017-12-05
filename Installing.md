@@ -83,14 +83,7 @@ This will install the Zend Framework version packaged for your current Ubuntu di
 
 The code goes in folder <font color='blue'>/var/www/phpip</font>.
 
-In the console:
-```
-cd /var/www
-sudo tar zxpvf <path to phpip.tar.gz>
-```
-This is if you have downloaded a release package.
-
-Otherwise you can get the bleeding edge code using Git. You may need to install Git first:
+Install it via Git. You may need to install Git first:
 ```
 sudo apt-get install git-core
 ```
@@ -139,8 +132,6 @@ sudo nano /etc/apache2/sites-enabled/phpip.conf
 </Directory>
 ```
 
-If you are using `haproxy`, like in Zentyal 3.5, replace port 80 by the haproxy port, eg. 62080 in Zentyal, and put "phpip.local:80" in the `ServerName` directive.
-
   * Save and reload Apache:
 ```
 sudo service apache2 reload
@@ -162,16 +153,15 @@ You should see the login screen again. You still won't get past that, because yo
 
 ## 2.3. MySQL #
 
-Make sure the InnoDB engine is ON in /etc/mysql/my.cnf, and that it's not turned OFF by a configuration file in /etc/mysql/conf.d/, like zentyal.conf.
+Make sure the InnoDB engine is ON in MySQL's configuration files (in /etc/mysql).
 
-You need to import the phpIP tables into MySQL. You should find a script named <font color='blue'>phpip_skel.sql</font> for that in <font color='blue'>/var/www/phpip/install</font>. It will probably be compressed and have a date tag (e.g. phpip\_skel-YYYYMMDD.sql.gz). In the console type (skip `gunzip` if the file is not compressed):
+You need to import the phpIP tables into MySQL. You should find a script named <font color='blue'>phpip_sample.sql</font> for that in <font color='blue'>/var/www/phpip/install</font>. In the console type:
 ```
 cd /var/www/phpip/install
-sudo gunzip phpip_skel-YYYYMMDD.sql.gz
-mysql -u root -p < phpip_skel-YYYYMMDD.sql
+mysql -u root -p < phpip_sample.sql
 ```
 
-You will be prompted for the MySQL root password, i.e. the one you provided upon installing the LAMP package via `tasksel`. If you forgot the password or weren't prompted to create one in the first place, you probably need to reset the password - you can then use [this procedure](http://www.rackspace.com/knowledge_center/article/mysql-resetting-a-lost-mysql-root-password).
+You will be prompted for the MySQL root password, i.e. the one you provided upon first installing MySQL. If you forgot the password or weren't prompted to create one in the first place, you probably need to reset the password - you can then use [this procedure](http://www.rackspace.com/knowledge_center/article/mysql-resetting-a-lost-mysql-root-password).
 
 **BEWARE:** do not perform the above operation as an upgrade on a production system, because the script will drop all tables before re-creating them.
 
@@ -223,7 +213,7 @@ sudo git pull
 ## 3.2 The database structure #
 Updates will not be frequent.
 
-**NEVER** import a `phpip_skel.sql` file into your production database, like in the database creation step (2.3). This would erase your data.
+**NEVER** import a `phpip_sample.sql` file into your production database, like in the database creation step (2.3). This would erase your data.
 
 Instead, apply in order all `phpip_upgrade.sql` files available in phpip/install, having date stamps above the last one you applied (keep a note of the last one you applied, like by saving that file outside the phpip tree).
 
