@@ -6,11 +6,15 @@ _NOTE that the user interface has only been developed and tested with FireFox in
 
 This method will only work on **Ubuntu** systems with an Internet connection - the commands and configuration files are specific to Ubuntu. **You should not** use this method if you've already installed phpIP, because it will wipe your existing database and it will interfere with your settings.
 
-Download the `install-phpip-<version>` script from the sources, and run it. This script assumes you haven't installed a LAMP system - it will install Apache, MySQL and PHP. For Ubuntu Xenial, type the following in your Linux console:
+Download the `install-phpip-<version>` script from the sources, and run it. This script assumes you haven't installed a LAMP system - it will install Apache, MySQL and PHP. 
+
+For Ubuntu Bionic, type the following in your Linux console:
 ```
-wget https://raw.githubusercontent.com/jjdejong/phpip/master/install/install-phpip-xenial.sh
-sudo sh install-phpip-xenial.sh
+wget https://raw.githubusercontent.com/jjdejong/phpip/master/install/install-phpip-bionic.sh
+sudo sh install-phpip-bionic.sh
 ```
+For other Ubuntu versions, replace "bionic" with the version, for instance "xenial".
+ 
 You will be prompted a first time to provide a root password for MySQL. This password will be required again towards the end of the script for creating the database.
 
 The script creates two MySQL accounts with the password "changeme":
@@ -51,33 +55,45 @@ sudo a2enmod rewrite
 sudo nano /etc/mime.types
 ```
 
-And remove the "#" sign from this line:
+and remove the "#" sign from this line:
 
 ```
 #application/x-httpd-php         phtml pht php
 ```
 
 
-## 1.2. Zend Framework #
+## 1.2. Zend Framework 1.2 #
 
-  * In the console, type:
+  ### For Xenial #
+
+  + In the console, type:
 ```
 sudo apt-get install zend-framework-bin
 ```
-  * Uncomment the line in /etc/php/7.0/mods-available/zend-framework.ini. Use for instance the nano editor:
+  + Uncomment the single line in /etc/php/7.0/mods-available/zend-framework.ini. Use for instance the nano editor:
 ```
 sudo nano /etc/php/7.0/mods-available/zend-framework.ini
 ```
-  * Enable Zend in php:
+  + Enable Zend in php:
 ```
 sudo phpenmod zend-framework
 ```
-  * Reload Apache:
+  ### For Bionic #
+
+  + In the console, type:
+```
+sudo apt-get install zendframework
+```
+  + Uncomment the line `include_path = ".:/usr/share/php"` in php.ini. Use for instance the nano editor:
+```
+sudo nano /etc/php/7.2/apache2/php.ini
+```
+and remove the ";" from `;include_path = ".:/usr/share/php"`
+
+  ### Finally reload Apache: #
 ```
 sudo service apache2 reload
 ```
-
-This will install the Zend Framework version packaged for your current Ubuntu distribution. If you want the latest, you may download it from http://framework.zend.com (I haven't seen the need for this, yet).
 
 ## 1.3. phpIP #
 
