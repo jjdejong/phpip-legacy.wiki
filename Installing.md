@@ -1,4 +1,4 @@
-These instructions are provided for Ubuntu Server editions. They have been tested with 16.04 (Xenial). You may need to adapt them for other Linux distributions.
+These instructions are provided for Ubuntu Server editions. They have been tested with 16.04 (Xenial) and 18.04 (Bionic). You may need to adapt them for other Linux distributions.
 
 _NOTE that the user interface has only been developed and tested with FireFox in mind. It is likely that there will be artifacts if you use Internet Explorer. We do not envisage improving support for IE ourselves, since we only use FireFox._
 
