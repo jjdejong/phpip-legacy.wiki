@@ -15,7 +15,7 @@ sudo sh install-phpip-bionic.sh
 ```
 For other Ubuntu versions, replace "bionic" with the version, for instance "xenial".
  
-You will be prompted a first time to provide a root password for MySQL. This password will be required again towards the end of the script for creating the database.
+For Xenial, you will be prompted a first time to provide a root password for MySQL. This password will be required again towards the end of the script for creating the database.
 
 The script creates two MySQL accounts with the password "changeme":
   * _phpip_: a system account that is used by the phpIP backend and defined in the `application/configs/application.ini` file.
@@ -30,10 +30,11 @@ The detail of what the above script does, with some explanations.
 
 # 1. Installing the required packages #
 
-Make sure your software is up to date. In a console, type:
+Make sure your software is up to date and you have the universe repository enabled. In a console, type:
 ```
-sudo apt-get update
-sudo apt-get upgrade
+sudo add-apt-repository universe
+sudo apt update
+sudo apt upgrade
 ```
 
 ## 1.1. Apache, PHP and MySQL #
@@ -42,25 +43,13 @@ Install these as follows:
   * In a console, type:
 
 ```
-sudo apt-get install lamp-server^
+sudo apt install lamp-server^ php7.2-simplexml
 ```
 
   * Enable mod\_rewrite in Apache:
 ```
 sudo a2enmod rewrite
 ```
-
-  * Make sure that the `php` type definitions are uncommented in `/etc/mime.types`. With the nano editor, in the console, type:
-```
-sudo nano /etc/mime.types
-```
-
-and remove the "#" sign from this line:
-
-```
-#application/x-httpd-php         phtml pht php
-```
-
 
 ## 1.2. Zend Framework 1.2 #
 
@@ -78,18 +67,12 @@ sudo nano /etc/php/7.0/mods-available/zend-framework.ini
 ```
 sudo phpenmod zend-framework
 ```
-  ### For Bionic #
+  ### For Bionic (simpler) #
 
   + In the console, type:
 ```
-sudo apt-get install zendframework
+sudo apt install zendframework
 ```
-  + Uncomment the line `include_path = ".:/usr/share/php"` in php.ini. Use for instance the nano editor:
-```
-sudo nano /etc/php/7.2/apache2/php.ini
-```
-and remove the ";" from `;include_path = ".:/usr/share/php"`
-
   ### Finally reload Apache: #
 ```
 sudo service apache2 reload
@@ -101,7 +84,7 @@ The code goes in folder <font color='blue'>/var/www/html/phpip</font>.
 
 Install it via Git. You may need to install Git first:
 ```
-sudo apt-get install git-core
+sudo apt install git-core
 ```
 Then:
 ```
@@ -174,10 +157,10 @@ Make sure the InnoDB engine is ON in MySQL's configuration files (in /etc/mysql)
 You need to import the phpIP tables into MySQL. You should find a script named <font color='blue'>phpip_sample.sql</font> for that in <font color='blue'>/var/www/html/phpip/install</font>. In the console type:
 ```
 cd /var/www/html/phpip/install
-mysql -u root -p < phpip_sample.sql
+sudo mysql < phpip_sample.sql
 ```
 
-You will be prompted for the MySQL root password, i.e. the one you provided upon first installing MySQL. If you forgot the password or weren't prompted to create one in the first place, you probably need to reset the password - you can then use [this procedure](http://www.rackspace.com/knowledge_center/article/mysql-resetting-a-lost-mysql-root-password).
+In Xenial you set a root password for MySQL at the beginning of the installation - you then need to run `mysql -u root -p < phpip_sample.sql` instead and type the password when prompted.
 
 **BEWARE:** do not perform the above operation as an upgrade on a production system, because the script will drop all tables before re-creating them.
 
