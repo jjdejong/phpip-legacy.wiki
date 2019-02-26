@@ -195,7 +195,7 @@ and change "live" to "development" in line
 SetEnv APPLICATION_ENV "live"
 ```
 
-If for some reason you want to apply the `phpip_skel` script again, make sure you delete the `phpip` and `phpipuser` accounts from MySQL, otherwise the script will attempt to create them again and cause an error. To remove these users, run:
+If for some reason you want to apply the `phpip_sample` script again, make sure you delete the `phpip` and `phpipuser` accounts from MySQL, otherwise the script will attempt to create them again and cause an error. To remove these users, run:
 ```
 mysql -u root -p -e "DROP USER 'phpip'@'%'; DROP USER 'phpipuser'@'%';"
 ```
